@@ -1,0 +1,40 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+@AGENTS.md
+
+## 명령어
+
+```bash
+npm run dev        # 개발 서버 (http://localhost:3000)
+npm run build      # 배포용 빌드
+npm run lint       # ESLint
+npx tsc --noEmit   # 타입 검사 (별도 스크립트 없음)
+npx shadcn add 이름 # UI 부품 추가
+```
+
+테스트 도구는 설치되어 있지 않습니다. 화면 확인에는 `.mcp.json`에 등록된 Playwright MCP를 쓸 수 있습니다.
+
+## 구조
+
+Next.js 16 App Router, React 19, Tailwind CSS 4, shadcn/ui로 만든 한국어 스타터킷입니다. 경로 별칭 `@/*`는 `src/*`입니다.
+
+컴포넌트는 계층으로 나뉘며, 아래층은 위층을 import하지 않습니다.
+
+`app/**/page.tsx` → `components/sections` → `components/layout` → `components/common` → `components/ui`
+
+- 예외: `ui/sidebar.tsx`는 `common/inline-script.tsx`를 가져다 씁니다.
+- 페이지는 제목(`common/page-header.tsx`)과 `sections`의 구역을 배치합니다.
+- `app/(marketing)`은 헤더+푸터, `app/dashboard`는 사이드바 레이아웃을 씁니다.
+- 사이트 이름과 메뉴는 `src/config/site.ts`에서 관리합니다. 헤더, 모바일 메뉴, 사이드바, 대시보드 경로 표시가 이 값을 읽으므로 대시보드 페이지를 추가하면 `dashboardNav`에도 넣습니다.
+- 대시보드 숫자는 `src/lib/demo-data.ts`의 예시 데이터입니다. 인증이 없으므로 실제 데이터를 연결하기 전에 추가해야 합니다.
+
+## 주의할 점
+
+- **Radix가 아니라 Base UI입니다** (`style: base-nova`). `asChild` 대신 `render={<Link href="..." />}`를 씁니다. 버튼 모양의 링크는 `<Link className={buttonVariants()}>`로 만듭니다.
+- **`cacheComponents`와 `partialPrefetching`이 켜져 있습니다.** 데이터 요청은 기본이 동적이고 `use cache`로 캐시합니다. `runtime` 설정은 쓸 수 없습니다. 페이지를 이동해도 이전 화면의 상태가 남으므로, 메뉴 같은 열린 UI는 링크를 누를 때 직접 닫습니다 (`mobile-nav.tsx`, `app-sidebar.tsx` 참고).
+- **`components/ui`를 `shadcn add`로 덮어쓰지 마세요.** 안내 문구가 한국어로 바뀌어 있고, `sidebar.tsx`에는 새로고침 후 열림 상태를 쿠키에서 복원하는 코드가 추가되어 있습니다.
+- **브라우저만 아는 값(테마, 쿠키, 화면 폭)은 서버 HTML과 어긋날 수 있습니다.** 기존 방식을 따르세요: CSS `dark:`(`theme-toggle.tsx`), `useIsClient`(`theme-settings.tsx`), `InlineScript`(`sidebar.tsx`). `InlineScript`에는 사용자 입력을 넣지 않습니다.
+- Tailwind 4는 설정 파일이 없습니다. 색상은 `src/app/globals.css`의 `:root`와 `.dark`에서 바꿉니다. PostCSS가 아니라 `next.config.ts`의 Turbopack 로더로 처리합니다.
+- `error.tsx`는 `reset`이 아니라 `retry` prop을 받습니다.
