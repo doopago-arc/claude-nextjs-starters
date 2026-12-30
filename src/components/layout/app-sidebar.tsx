@@ -24,7 +24,12 @@ export function AppSidebar() {
   return (
     <Sidebar>
       <SidebarHeader>
-        <Link href="/" className="flex items-center gap-2 p-2 font-semibold">
+        {/* 화면을 옮겨도 열림 상태가 남으므로, 누를 때 직접 닫습니다 */}
+        <Link
+          href="/"
+          onClick={() => setOpenMobile(false)}
+          className="flex items-center gap-2 p-2 font-semibold"
+        >
           <Blocks className="size-5" />
           {siteConfig.name}
         </Link>
