@@ -10,6 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm run dev        # 개발 서버 (http://localhost:3000)
 npm run build      # 배포용 빌드
 npm run lint       # ESLint
+npm run format     # Prettier로 전체 파일 정리
 npx tsc --noEmit   # 타입 검사 (별도 스크립트 없음)
 npx shadcn add 이름 # UI 부품 추가
 ```
@@ -38,3 +39,4 @@ Next.js 16 App Router, React 19, Tailwind CSS 4, shadcn/ui로 만든 한국어 �
 - **브라우저만 아는 값(테마, 쿠키, 화면 폭)은 서버 HTML과 어긋날 수 있습니다.** 기존 방식을 따르세요: CSS `dark:`(`theme-toggle.tsx`), `useIsClient`(`theme-settings.tsx`), `InlineScript`(`sidebar.tsx`). `InlineScript`에는 사용자 입력을 넣지 않습니다.
 - Tailwind 4는 설정 파일이 없습니다. 색상은 `src/app/globals.css`의 `:root`와 `.dark`에서 바꿉니다. PostCSS가 아니라 `next.config.ts`의 Turbopack 로더로 처리합니다.
 - `error.tsx`는 `reset`이 아니라 `retry` prop을 받습니다.
+- **`Edit`/`Write`로 저장하면 훅이 자동으로 실행됩니다** (`.claude/hooks/format-file.mjs`). Prettier로 정리하고 ESLint 오류를 알려줍니다. 파일 내용이 바뀔 수 있으며, `components/ui`는 Prettier 대상에서 뺐습니다.
