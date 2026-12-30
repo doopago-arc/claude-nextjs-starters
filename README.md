@@ -53,7 +53,10 @@ src/
 | 부품 추가 | `npx shadcn add 이름` |
 | 대시보드 제거 | `app/dashboard`, `sections/dashboard`, `app-sidebar.tsx`, `dashboard-header.tsx` 삭제 후 `site.ts`와 첫 화면의 대시보드 링크 제거 |
 
-`src/components/ui/`의 파일은 안내 문구를 한국어로 바꾼 것 외에는 생성된 그대로입니다. 부품을 다시 생성하면 문구가 영어로 돌아갑니다.
+`src/components/ui/`의 파일은 일부를 직접 수정했으므로 `shadcn add`로 덮어쓰지 마세요.
+
+- 안내 문구를 한국어로 바꿨습니다. 다시 생성하면 영어로 돌아갑니다.
+- `sidebar.tsx`에는 새로고침 후 열림 상태를 쿠키에서 복원하는 코드를 추가했습니다. 다시 생성하면 이 기능이 사라집니다.
 
 ## 필요할 때 추가하면 좋은 라이브러리
 
