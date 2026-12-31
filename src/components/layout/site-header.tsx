@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Container } from "@/components/common/container";
 import { ThemeToggle } from "@/components/common/theme-toggle";
 import { MobileNav } from "@/components/layout/mobile-nav";
+import { buttonVariants } from "@/components/ui/button";
 import { mainNav, siteConfig } from "@/config/site";
 
 export function SiteHeader() {
@@ -27,7 +28,10 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <div className="ml-auto">
+        <div className="ml-auto flex items-center gap-1">
+          <Link href="/login" className={buttonVariants({ variant: "ghost" })}>
+            로그인
+          </Link>
           <ThemeToggle />
         </div>
       </Container>
